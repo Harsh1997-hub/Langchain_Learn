@@ -38,3 +38,5 @@ result=chain.invoke({"topic":"English Premier League 2023-2024"})
 print(result.content)
 
 #Do note that the output of the chain will be in the format of the final output of the last model, which is the summary in this case. The StrOutputParser will ensure that the output is a string, which is what we want for our summary.
+
+#We want the model to write StrcuturedOutput like JSON. For this we can use the StructuredOutputParser. This will allow us to get the output in a structured format, which can be easily parsed and used for further processing.
