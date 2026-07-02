@@ -6,12 +6,12 @@ chat_template=ChatPromptTemplate([
     ('system', "You are a helpful customer support assistant"),
     MessagePlaceholder(variable_name="chat_history"),
     ('human','{query}')
-])
+]) #so message placeholder is used to load the chat history and it will be replaced with the actual chat history when the prompt is generated. This allows us to maintain the context of the conversation and provide relevant responses based on the previous interactions. 
 
 #load chat history
 chat_history=[]
 with open("chatbot_history.txt") as f:
-    chat_history.extend(file.readlines())
+    chat_history.extend(f.readlines())
 
 prompt=chat_template.invoke({
     "chat_history":chat_history,

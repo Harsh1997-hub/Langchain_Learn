@@ -28,6 +28,8 @@ Overall, Google Pixel phones are praised for their camera quality, dependable pe
 2
 
 For more detailed reviews, you can check the full articles on the respective websites.
+
+Reviewed by Harsh on 24 May 2026.
 """
 result=structured_model.invoke(prompt)
 print(result) 

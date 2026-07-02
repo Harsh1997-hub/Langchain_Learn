@@ -6,6 +6,7 @@ load_dotenv() # loading environment variables from .env file
 model = ChatGoogleGenerativeAI(model="gemini-2.5-flash") #selecting the model to use
 
 #schema in which we want to model to respond, we can also use pydantic models here instead of TypedDict (later)
+#Annotated is used to add descriptions to the fields in the TypedDict, which can help the model understand what kind of information is expected in each field.
 class Review(TypedDict):
     key_themes: Annotated[Optional[list[str]], "List of key themes mentioned in the review"]
     summary:Annotated[str, "Brief summary of the review"]

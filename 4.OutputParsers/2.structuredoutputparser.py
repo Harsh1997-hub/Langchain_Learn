@@ -2,7 +2,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from dotenv import load_dotenv
 from langchain.core.prompts import PromptTemplate
 from langchain.output_parsers import StructuredOutputParser, ResponseSchema
-from langchain.output_parsers import OutputFixingParser
+from langchain.output_parsers import OutputFixingParser  #Allows model to recorrect if there is any error in response
 
 load_dotenv()
 model=ChatGoogleGenerativeAI(model="gemini-3.5-flash")
@@ -23,4 +23,12 @@ template=PromptTemplate(
     {format_instructions}""",
     input_variables=["topic"],
     partial_variables={"format_instructions": parser.get_format_instructions()}
-)
+) # in this template, we also include the format instructions from the parser, which helps guide the LLM to generate output that adheres to the expected structure defined by the StructuredOutputParser. By including these instructions in the prompt, we can improve the likelihood of receiving valid JSON output that can be easily parsed and used in downstream applications.
+
+chain = template | model | parser
+
+result = chain.invoke({"topic": "black holes"})
+print(result)
+
+#now we will uise pydantic output parser to validate the output using pydantic models
+#Goal is not to just get the correctly formatted output, but also the correct output with the right data types and values. This is where the PydanticOutputParser comes in, as it allows us to define a Pydantic model that specifies the expected structure and data types of the output, and then validates the output against that model.

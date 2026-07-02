@@ -1,0 +1,41 @@
+# Machine Maintenance Prediction Agent - Requirements
+
+# Core LangChain
+langchain>=0.1.0
+langchain-community>=0.0.1
+
+# Data Validation
+pydantic>=2.0.0
+
+# LLM Providers (choose one or more)
+openai>=1.0.0  # For OpenAI GPT models
+google-generativeai>=0.3.0  # For Google Gemini
+# anthropic>=0.7.0  # For Claude (uncomment if needed)
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Web API Integration
+fastapi>=0.100.0  # Optional: for REST API
+pydantic-settings>=2.0.0  # For configuration management
+
+# Logging and Monitoring
+python-json-logger>=2.0.7  # For JSON logging
+
+# Testing
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# Development
+black>=23.0.0  # Code formatting
+flake8>=6.0.0  # Linting
+mypy>=1.0.0  # Type checking
+
+# Async Support (optional)
+# celery>=5.3.0  # For background tasks
+# redis>=5.0.0  # For caching
+
+# Database (optional)
+# sqlalchemy>=2.0.0  # For database integration
+# psycopg2-binary>=2.9.0  # PostgreSQL driver
